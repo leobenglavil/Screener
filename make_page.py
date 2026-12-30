@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import pandas as pd
 
-latest = sorted(Path("results").glob("shortlist_????-??-??*.xlsx"))[-1]
+latest = max(Path("results").glob("shortlist_*.xlsx"), key=lambda p: p.stat().st_mtime)
 short = pd.read_excel(latest, sheet_name="Shortlist")
 every = pd.read_excel(latest, sheet_name="All_Stocks")
 rows = json.loads(short.to_json(orient="records", date_format="iso"))
