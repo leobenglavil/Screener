@@ -10,7 +10,7 @@ import openpyxl
 import pandas as pd
 import yfinance as yf
 
-END_DATE = dt.date.today()   # or dt.date(2026, 12, 23)
+END_DATE = dt.date(2025, 11, 30)   # or dt.date(2026, 12, 23)
 DAYS_BACK = 500              # calendar days
 RATIO = 5                    # volume / average volume
 RECENT = 5                   # spike within last N sessions (1 = latest day only)
